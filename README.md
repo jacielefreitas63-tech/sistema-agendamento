@@ -1,4 +1,8 @@
 # Agenda Fácil — Sistema de agendamento
+> **Demonstração ao vivo:** [https://jacielefreitas63-tech.github.io/sistema-agendamento/](https://jacielefreitas63-tech.github.io/sistema-agendamento/)
+>
+> ![Print do projeto](screenshot.svg)
+
 
 Sistema de agendamento fictício para clínicas e salões, criado como projeto de portfólio robusto.
 
