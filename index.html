@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Fácil — Sistema de agendamento para clínicas e salões</title>
+  <meta name="description" content="Agenda Fácil: sistema de agendamento para clínicas e salões. Escolha o serviço, o profissional, a data e o horário, confirme e acompanhe seus agendamentos. Projeto de portfólio.">
+  <meta property="og:title" content="Agenda Fácil — Sistema de agendamento">
+  <meta property="og:description" content="Escolha o serviço, o profissional, a data e o horário. Confirme e acompanhe seus agendamentos em um painel simples.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="#topo" aria-label="Agenda Fácil — início">
+        <span class="logo-mark" aria-hidden="true">📅</span>
+        Agenda <strong>Fácil</strong>
+      </a>
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <a href="#agendar">Agendar</a>
+        <a href="#meus-agendamentos">Meus agendamentos</a>
+        <a href="#painel">Painel</a>
+        <a href="#servicos">Serviços</a>
+      </nav>
+      <a class="btn btn-primary header-cta" href="#agendar">Novo agendamento</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Clínicas • Salões • Consultórios</p>
+        <h1>Agende em menos de 1 minuto. Sem ligação, sem espera.</h1>
+        <p class="lead">Escolha o serviço, o profissional, a data e o horário. Você vê na hora o que está livre e recebe a confirmação na tela.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#agendar">Agendar agora</a>
+          <a class="btn btn-outline" href="#servicos">Ver serviços e preços</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="agendar">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Novo agendamento</p>
+          <h2>Escolha o serviço e o horário</h2>
+          <p class="section-sub">Os horários ocupados já aparecem bloqueados. Não é possível agendar em data passada nem no mesmo horário com o mesmo profissional.</p>
+          <form id="formAgendamento">
+            <label for="nome">Seu nome completo</label>
+            <input id="nome" type="text" placeholder="Seu nome" required autocomplete="name">
+
+            <label for="telefone">WhatsApp (opcional)</label>
+            <input id="telefone" type="tel" placeholder="(11) 99999-9999" autocomplete="tel">
+
+            <label for="servico">Serviço</label>
+            <select id="servico" required>
+              <option value="" disabled selected>Escolha um serviço</option>
+            </select>
+            <p class="field-info" id="servicoInfo"></p>
+
+            <label for="profissional">Profissional</label>
+            <select id="profissional" required>
+              <option value="" disabled selected>Escolha o profissional</option>
+            </select>
+
+            <label for="data">Data</label>
+            <input id="data" type="date" required>
+
+            <fieldset>
+              <legend>Horário</legend>
+              <div class="slots" id="slots" role="group" aria-label="Horários disponíveis"></div>
+              <p class="field-info" id="slotsInfo">Escolha o serviço, o profissional e a data para ver os horários.</p>
+            </fieldset>
+
+            <button class="btn btn-primary btn-block" type="submit">Confirmar agendamento</button>
+            <p class="form-note" id="formNote" role="status"></p>
+          </form>
+        </div>
+
+        <aside class="summary-card" aria-label="Resumo do agendamento">
+          <h3>Resumo</h3>
+          <dl id="resumo">
+            <div><dt>Serviço</dt><dd id="resumoServico">—</dd></div>
+            <div><dt>Profissional</dt><dd id="resumoProfissional">—</dd></div>
+            <div><dt>Data</dt><dd id="resumoData">—</dd></div>
+            <div><dt>Horário</dt><dd id="resumoHorario">—</dd></div>
+            <div><dt>Duração</dt><dd id="resumoDuracao">—</dd></div>
+            <div><dt>Valor</dt><dd id="resumoValor">—</dd></div>
+          </dl>
+          <p class="summary-note">Os dados ficam salvos só neste navegador, para demonstração. Nada é enviado para um servidor.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="meus-agendamentos">
+      <div class="container">
+        <p class="eyebrow">Meus agendamentos</p>
+        <h2>Seus próximos horários</h2>
+        <div class="filters">
+          <label for="filtro">Mostrar</label>
+          <select id="filtro">
+            <option value="proximos">Próximos</option>
+            <option value="todos">Todos</option>
+            <option value="hoje">Hoje</option>
+            <option value="cancelados">Cancelados</option>
+          </select>
+          <button class="btn btn-outline btn-small" id="btnLimpar" type="button">Limpar dados de demonstração</button>
+        </div>
+        <ul class="appointments" id="listaAgendamentos"></ul>
+        <p class="empty" id="listaVazia">Você ainda não tem agendamentos. Faça o primeiro acima.</p>
+      </div>
+    </section>
+
+    <section class="section" id="painel">
+      <div class="container">
+        <p class="eyebrow">Painel</p>
+        <h2>Visão rápida do dia</h2>
+        <div class="stats" id="painelStats">
+          <div class="stat"><strong id="statTotal">0</strong><span>agendamentos ativos</span></div>
+          <div class="stat"><strong id="statHoje">0</strong><span>agendamentos hoje</span></div>
+          <div class="stat"><strong id="statProximo">—</strong><span>próximo horário</span></div>
+          <div class="stat"><strong id="statServico">—</strong><span>serviço mais agendado</span></div>
+        </div>
+        <h3 class="subheading">Agenda de hoje</h3>
+        <ul class="appointments" id="listaHoje"></ul>
+        <p class="empty" id="hojeVazio">Nenhum agendamento para hoje.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="servicos">
+      <div class="container">
+        <p class="eyebrow">Serviços e preços</p>
+        <h2>O que você pode agendar</h2>
+        <div class="cards" id="cardsServicos"></div>
+        <p class="section-sub">Preços e durações de exemplo, para demonstração. Troque pelos valores reais do seu negócio antes de usar em produção.</p>
+      </div>
+    </section>
+
+    <section class="cta-final">
+      <div class="container">
+        <h2>Pronto para organizar sua agenda?</h2>
+        <p>Teste agora: faça um agendamento, veja ele na lista e cancele se quiser. Tudo fica salvo neste navegador.</p>
+        <a class="btn btn-light" href="#agendar">Fazer um agendamento</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>Agenda Fácil</strong> — Projeto de portfólio. Sistema fictício, criado para demonstração. Profissionais, serviços, preços e horários são exemplos.</p>
+      <p>Feito com HTML, CSS e JavaScript — sem frameworks. Dados salvos em localStorage.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
